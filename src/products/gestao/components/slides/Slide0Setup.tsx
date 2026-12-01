@@ -162,7 +162,6 @@ export const Slide0Setup: React.FC = () => {
                 >
                   <option value="">Selecione o Consultor...</option>
                   <option value="Lucas Teixeira">Lucas Teixeira</option>
-                  <option value="Victor Santos">Victor Santos</option>
                   <option value="Jefferson Coutinho">Jefferson Coutinho</option>
                 </select>
               </div>

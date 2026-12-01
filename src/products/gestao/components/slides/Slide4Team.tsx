@@ -35,14 +35,6 @@ export const Slide4Team: React.FC = () => {
       bio: "Corretor de Seguros",
     },
     {
-      id: "3",
-      name: "Victor Santos",
-      role: "Corretor de Seguros",
-      department: "Comercial",
-      image: "/assets/team/victor.png",
-      bio: "Corretor de Seguros",
-    },
-    {
       id: "5",
       name: "Thiago Nunes",
       role: "Gestor de Consórcios",

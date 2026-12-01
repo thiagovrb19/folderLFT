@@ -22,16 +22,6 @@ import {
   ArrowRight,
   Tag,
   Flame,
-  User,
-  Heart,
-  Users,
-  Briefcase,
-  Percent,
-  Eye,
-  EyeOff,
-  ChevronDown,
-  ChevronUp,
-  Sparkle,
 } from "lucide-react";
 
 type ToolType =
@@ -58,8 +48,6 @@ export const Slide13Canvas: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
-  const isVictorSantos = client.brokerName === "Victor Santos";
-
   const [isDrawing, setIsDrawing] = useState(false);
   const [tool, setTool] = useState<ToolType>("pen");
   const [color, setColor] = useState<string>("#0072D5");
@@ -68,52 +56,6 @@ export const Slide13Canvas: React.FC = () => {
   const [history, setHistory] = useState<ImageData[]>([]);
   const [historyIndex, setHistoryIndex] = useState<number>(-1);
   const [savedNotification, setSavedNotification] = useState(false);
-
-  // Victor Santos Exclusive Didactic Controls & Toolbar visibility
-  const [isToolsVisible, setIsToolsVisible] = useState(true);
-
-  // Didactic Fields for Victor Santos
-  const [idade, setIdade] = useState<string>(
-    client.clientAge ? String(client.clientAge) : ""
-  );
-  const [estadoCivil, setEstadoCivil] = useState<string>(
-    client.maritalStatus || ""
-  );
-  const [dependentes, setDependentes] = useState<string>(
-    client.clientDependentsSummary ||
-      (client.dependents && client.dependents.length > 0
-        ? `${client.dependents.length} dependente(s)`
-        : "")
-  );
-  const [profissao, setProfissao] = useState<string>(client.profession || "");
-  const [pctDespesas, setPctDespesas] = useState<string>(
-    client.expensePercentage ? String(client.expensePercentage) : "70%"
-  );
-
-  const handleIdadeChange = (val: string) => {
-    setIdade(val);
-    updateClient({ clientAge: val });
-  };
-
-  const handleEstadoCivilChange = (val: string) => {
-    setEstadoCivil(val);
-    updateClient({ maritalStatus: val as typeof client.maritalStatus });
-  };
-
-  const handleDependentesChange = (val: string) => {
-    setDependentes(val);
-    updateClient({ clientDependentsSummary: val });
-  };
-
-  const handleProfissaoChange = (val: string) => {
-    setProfissao(val);
-    updateClient({ profession: val });
-  };
-
-  const handlePctDespesasChange = (val: string) => {
-    setPctDespesas(val);
-    updateClient({ expensePercentage: val });
-  };
 
   const startPosRef = useRef<{ x: number; y: number } | null>(null);
   const previewSnapshotRef = useRef<ImageData | null>(null);
@@ -867,11 +809,6 @@ export const Slide13Canvas: React.FC = () => {
               <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary uppercase">
                 Modo Interativo
               </span>
-              {isVictorSantos && (
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 border border-blue-200">
-                  Exclusivo Victor Santos
-                </span>
-              )}
             </h3>
             <p className="text-[10px] sm:text-[11px] text-slate-500">
               Estruture o diagnóstico financeiro e patrimonial do cliente no gráfico.
@@ -960,131 +897,11 @@ export const Slide13Canvas: React.FC = () => {
         </div>
       </div>
 
-      {/* VICTOR SANTOS EXCLUSIVE DIDACTIC FIELDS BAR */}
-      {isVictorSantos && (
-        <div className="mb-2 p-2 sm:p-2.5 rounded-2xl bg-gradient-to-r from-blue-50/90 via-slate-50/90 to-blue-50/90 border border-primary/25 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5 px-1">
-            <span className="text-[11px] font-bold text-accent flex items-center gap-1">
-              <Sparkle className="w-3 h-3 text-primary animate-pulse" />
-              Campos Didáticos do Cliente (Apresentação Victor Santos):
-            </span>
-            <button
-              type="button"
-              onClick={() => setIsToolsVisible(!isToolsVisible)}
-              className="text-[11px] font-semibold text-primary hover:text-primary-hover flex items-center gap-1 bg-white px-2.5 py-1 rounded-lg border border-primary/20 shadow-xs transition-all cursor-pointer"
-            >
-              {isToolsVisible ? (
-                <>
-                  <EyeOff className="w-3.5 h-3.5" />
-                  <span>Ocultar Ferramentas</span>
-                  <ChevronUp className="w-3 h-3" />
-                </>
-              ) : (
-                <>
-                  <Eye className="w-3.5 h-3.5" />
-                  <span>Mostrar Ferramentas</span>
-                  <ChevronDown className="w-3 h-3" />
-                </>
-              )}
-            </button>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
-            {/* 1. Idade */}
-            <div className="bg-white rounded-xl border border-slate-200 p-1.5 px-2.5 shadow-2xs flex flex-col justify-center">
-              <label className="text-[9px] font-bold uppercase text-slate-500 flex items-center gap-1">
-                <User className="w-2.5 h-2.5 text-primary" />
-                Idade
-              </label>
-              <input
-                type="text"
-                placeholder="Ex: 38 anos"
-                value={idade}
-                onChange={(e) => handleIdadeChange(e.target.value)}
-                className="w-full text-xs font-bold text-accent bg-transparent border-0 p-0 focus:outline-none focus:ring-0 placeholder:font-normal placeholder-slate-400"
-              />
-            </div>
-
-            {/* 2. Estado Civil */}
-            <div className="bg-white rounded-xl border border-slate-200 p-1.5 px-2.5 shadow-2xs flex flex-col justify-center">
-              <label className="text-[9px] font-bold uppercase text-slate-500 flex items-center gap-1">
-                <Heart className="w-2.5 h-2.5 text-primary" />
-                Estado Civil
-              </label>
-              <select
-                value={estadoCivil}
-                onChange={(e) => handleEstadoCivilChange(e.target.value)}
-                className="w-full text-xs font-bold text-accent bg-transparent border-0 p-0 focus:outline-none focus:ring-0 cursor-pointer"
-              >
-                <option value="">Selecione...</option>
-                <option value="Casado(a)">Casado(a)</option>
-                <option value="União Estável">União Estável</option>
-                <option value="Solteiro(a)">Solteiro(a)</option>
-                <option value="Divorciado(a)">Divorciado(a)</option>
-                <option value="Viúvo(a)">Viúvo(a)</option>
-              </select>
-            </div>
-
-            {/* 3. Dependentes */}
-            <div className="bg-white rounded-xl border border-slate-200 p-1.5 px-2.5 shadow-2xs flex flex-col justify-center">
-              <label className="text-[9px] font-bold uppercase text-slate-500 flex items-center gap-1">
-                <Users className="w-2.5 h-2.5 text-primary" />
-                Dependentes
-              </label>
-              <input
-                type="text"
-                placeholder="Ex: 2 filhos (4 e 8)"
-                value={dependentes}
-                onChange={(e) => handleDependentesChange(e.target.value)}
-                className="w-full text-xs font-bold text-accent bg-transparent border-0 p-0 focus:outline-none focus:ring-0 placeholder:font-normal placeholder-slate-400"
-              />
-            </div>
-
-            {/* 4. Profissão */}
-            <div className="bg-white rounded-xl border border-slate-200 p-1.5 px-2.5 shadow-2xs flex flex-col justify-center">
-              <label className="text-[9px] font-bold uppercase text-slate-500 flex items-center gap-1">
-                <Briefcase className="w-2.5 h-2.5 text-primary" />
-                Profissão
-              </label>
-              <input
-                type="text"
-                placeholder="Ex: Médico Cirurgião"
-                value={profissao}
-                onChange={(e) => handleProfissaoChange(e.target.value)}
-                className="w-full text-xs font-bold text-accent bg-transparent border-0 p-0 focus:outline-none focus:ring-0 placeholder:font-normal placeholder-slate-400"
-              />
-            </div>
-
-            {/* 5. % das Despesas */}
-            <div className="bg-white rounded-xl border border-slate-200 p-1.5 px-2.5 shadow-2xs flex flex-col justify-center col-span-2 sm:col-span-1">
-              <label className="text-[9px] font-bold uppercase text-slate-500 flex items-center gap-1">
-                <Percent className="w-2.5 h-2.5 text-primary" />
-                % das Despesas
-              </label>
-              <input
-                type="text"
-                placeholder="Ex: 75% da renda"
-                value={pctDespesas}
-                onChange={(e) => handlePctDespesasChange(e.target.value)}
-                className="w-full text-xs font-bold text-accent bg-transparent border-0 p-0 focus:outline-none focus:ring-0 placeholder:font-normal placeholder-slate-400"
-              />
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* VICTOR SANTOS: TOOLBAR ABOVE GRAPH (WITH HIDE OPTION) */}
-      {isVictorSantos && isToolsVisible && (
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 bg-white/95 backdrop-blur-sm border border-slate-200 p-2 sm:p-2.5 rounded-2xl shadow-sm transition-all animate-in fade-in duration-200">
-          {renderToolsContent()}
-        </div>
-      )}
-
       {/* Main Canvas Area */}
       <div
         ref={containerRef}
         className="flex-1 w-full relative rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-lg"
-        style={{ touchAction: "none", minHeight: isVictorSantos ? "300px" : "340px" }}
+        style={{ touchAction: "none", minHeight: "340px" }}
       >
         <canvas
           ref={canvasRef}
@@ -1106,83 +923,38 @@ export const Slide13Canvas: React.FC = () => {
       </div>
 
       {/* BOTTOM AREA */}
-      {isVictorSantos ? (
-        /* Victor Santos Bottom Bar: Clean & Minimal */
-        <div className="mt-2 flex items-center justify-between gap-2 bg-white/90 backdrop-blur-sm border border-slate-200 p-2 sm:p-2.5 rounded-2xl shadow-xs">
-          <div className="flex items-center gap-2">
-            {!isToolsVisible && (
-              <button
-                onClick={() => setIsToolsVisible(true)}
-                className="px-3 py-1.5 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold flex items-center gap-1.5 border border-primary/20 transition-all cursor-pointer"
-              >
-                <PenTool className="w-3.5 h-3.5" />
-                <span>Mostrar Ferramentas da Caneta</span>
-              </button>
-            )}
-            <button
-              onClick={handleClear}
-              className="p-2 text-xs text-slate-500 hover:text-red-500 flex items-center gap-1 font-semibold rounded-xl hover:bg-slate-100 transition-colors"
-              title="Limpar toda a lousa"
-            >
-              <Trash2 className="w-3.5 h-3.5" />
-              <span>Limpar</span>
-            </button>
-          </div>
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 bg-white/95 backdrop-blur-sm border border-slate-200 p-2 sm:p-2.5 rounded-2xl shadow-md">
+        {renderToolsContent()}
 
-          <div className="flex items-center gap-2">
-            <button
-              onClick={handleSaveSnapshot}
-              className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1.5 border border-slate-300 transition-all active:scale-95 cursor-pointer"
-            >
-              <Check className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Salvar no PDF</span>
-            </button>
+        {/* Clear, Save, and Advance Actions */}
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <button
+            onClick={handleClear}
+            className="p-2 text-xs text-slate-500 hover:text-red-500 flex items-center gap-1 font-semibold rounded-xl hover:bg-slate-100 transition-colors"
+            title="Limpar toda a lousa"
+          >
+            <Trash2 className="w-3.5 h-3.5" />
+            <span className="hidden md:inline">Limpar</span>
+          </button>
 
-            <MetalButton
-              onClick={handleSaveAndAdvance}
-              variant="primary"
-              size="sm"
-              icon={<ArrowRight className="w-3.5 h-3.5 text-white" />}
-            >
-              Avançar
-            </MetalButton>
-          </div>
+          <button
+            onClick={handleSaveSnapshot}
+            className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1.5 border border-slate-300 transition-all active:scale-95 cursor-pointer"
+          >
+            <Check className="w-3.5 h-3.5 text-emerald-600" />
+            <span>Salvar no PDF</span>
+          </button>
+
+          <MetalButton
+            onClick={handleSaveAndAdvance}
+            variant="primary"
+            size="sm"
+            icon={<ArrowRight className="w-3.5 h-3.5 text-white" />}
+          >
+            Avançar
+          </MetalButton>
         </div>
-      ) : (
-        /* Standard Bottom Toolbar for Other Brokers */
-        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 bg-white/95 backdrop-blur-sm border border-slate-200 p-2 sm:p-2.5 rounded-2xl shadow-md">
-          {renderToolsContent()}
-
-          {/* Clear, Save, and Advance Actions */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <button
-              onClick={handleClear}
-              className="p-2 text-xs text-slate-500 hover:text-red-500 flex items-center gap-1 font-semibold rounded-xl hover:bg-slate-100 transition-colors"
-              title="Limpar toda a lousa"
-            >
-              <Trash2 className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">Limpar</span>
-            </button>
-
-            <button
-              onClick={handleSaveSnapshot}
-              className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1.5 border border-slate-300 transition-all active:scale-95 cursor-pointer"
-            >
-              <Check className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Salvar no PDF</span>
-            </button>
-
-            <MetalButton
-              onClick={handleSaveAndAdvance}
-              variant="primary"
-              size="sm"
-              icon={<ArrowRight className="w-3.5 h-3.5 text-white" />}
-            >
-              Avançar
-            </MetalButton>
-          </div>
-        </div>
-      )}
+      </div>
     </div>
   );
 };
